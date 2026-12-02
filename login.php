@@ -43,7 +43,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
 $pageTitle = "Login";
 
-require "auth_header.php";
+require "includes/auth_header.php";
 ?>
 
 <div class="auth-card">
