@@ -1,98 +1,83 @@
 <?php
-require_once "database.php";
 
-// Total products
+require_once "bootstrap.php";
+
+require_login();
+
+$pageTitle = "Dashboard";
+
 $totalProducts = $conn->query(
     "SELECT COUNT(*) FROM products"
 )->fetchColumn();
 
-// Total categories
 $totalCategories = $conn->query(
     "SELECT COUNT(*) FROM categories"
 )->fetchColumn();
 
-// Low stock products
 $lowStock = $conn->query(
     "SELECT COUNT(*) FROM products
      WHERE quantity <= reorder_level"
 )->fetchColumn();
 
-// Total inventory value
-$inventoryValue = $conn->query(
-    "SELECT SUM(quantity * cost_price) FROM products"
+$totalUnits = $conn->query(
+    "SELECT COALESCE(SUM(quantity), 0) FROM products"
 )->fetchColumn();
 
-$inventoryValue = $inventoryValue ?? 0;
+$inventoryValue = $conn->query(
+    "SELECT COALESCE(SUM(quantity * cost_price), 0)
+     FROM products"
+)->fetchColumn();
 
-// Recent stock movements
-$movements = $conn->query(
-    "SELECT stock_movements.*, products.product_name
-     FROM stock_movements
-     JOIN products ON stock_movements.product_id = products.id
-     ORDER BY movement_date DESC
-     LIMIT 5"
+$recent = $conn->query(
+    "SELECT sm.*, p.product_name
+     FROM stock_movements sm
+     JOIN products p ON p.id = sm.product_id
+     ORDER BY sm.movement_date DESC
+     LIMIT 7"
 )->fetchAll();
+
+require "header.php";
 ?>
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<div class="grid stats">
 
-    <title>Inventory Management Dashboard</title>
-
-    <link rel="stylesheet" href="style.css">
-</head>
-
-<body>
-
-<div class="sidebar">
-    <h2>Inventory System</h2>
-
-    <a href="index.php" class="active">Dashboard</a>
-    <a href="products.php">Products</a>
-    <a href="categories.php">Categories</a>
-    <a href="stock.php">Stock Management</a>
-    <a href="reports.php">Reports</a>
-</div>
-
-<div class="main-content">
-
-    <header>
-        <h1>Dashboard</h1>
-        <p>Welcome to your Inventory Management System.</p>
-    </header>
-
-    <div class="dashboard-cards">
-
-        <div class="card">
-            <h3>Total Products</h3>
-            <p><?= $totalProducts ?></p>
-        </div>
-
-        <div class="card">
-            <h3>Total Categories</h3>
-            <p><?= $totalCategories ?></p>
-        </div>
-
-        <div class="card">
-            <h3>Low Stock Products</h3>
-            <p><?= $lowStock ?></p>
-        </div>
-
-        <div class="card">
-            <h3>Inventory Value</h3>
-            <p>$<?= number_format($inventoryValue, 2) ?></p>
-        </div>
-
+    <div class="stat">
+        <div class="stat-top">Total Products</div>
+        <strong><?= $totalProducts ?></strong>
+        <small>Products registered</small>
     </div>
 
-    <section class="table-section">
+    <div class="stat">
+        <div class="stat-top">Categories</div>
+        <strong><?= $totalCategories ?></strong>
+        <small>Product categories</small>
+    </div>
 
-        <h2>Recent Stock Movements</h2>
+    <div class="stat">
+        <div class="stat-top">Low Stock</div>
+        <strong><?= $lowStock ?></strong>
+        <small>Products requiring attention</small>
+    </div>
+
+    <div class="stat">
+        <div class="stat-top">Inventory Value</div>
+        <strong><?= money($inventoryValue) ?></strong>
+        <small><?= $totalUnits ?> units in stock</small>
+    </div>
+
+</div>
+
+<div class="panel">
+
+    <div class="panel-head">
+        <h2>Recent Stock Activity</h2>
+        <a href="movements.php">View History</a>
+    </div>
+
+    <div class="table-wrap">
 
         <table>
+
             <thead>
                 <tr>
                     <th>Product</th>
@@ -104,44 +89,66 @@ $movements = $conn->query(
 
             <tbody>
 
-                <?php if (count($movements) > 0): ?>
-
-                    <?php foreach ($movements as $movement): ?>
-
-                        <tr>
-                            <td>
-                                <?= htmlspecialchars($movement['product_name']) ?>
-                            </td>
-
-                            <td>
-                                <?= htmlspecialchars($movement['movement_type']) ?>
-                            </td>
-
-                            <td>
-                                <?= htmlspecialchars($movement['quantity']) ?>
-                            </td>
-
-                            <td>
-                                <?= htmlspecialchars($movement['movement_date']) ?>
-                            </td>
-                        </tr>
-
-                    <?php endforeach; ?>
-
-                <?php else: ?>
+                <?php foreach ($recent as $r): ?>
 
                     <tr>
-                        <td colspan="4">No stock movements recorded yet.</td>
+
+                        <td><?= e($r["product_name"]) ?></td>
+
+                        <td><?= e($r["movement_type"]) ?></td>
+
+                        <td><?= (int)$r["quantity"] ?></td>
+
+                        <td><?= e($r["movement_date"]) ?></td>
+
+                    </tr>
+
+                <?php endforeach; ?>
+
+                <?php if (!$recent): ?>
+
+                    <tr>
+                        <td colspan="4" class="empty">
+                            No stock activity recorded.
+                        </td>
                     </tr>
 
                 <?php endif; ?>
 
             </tbody>
+
         </table>
 
-    </section>
+    </div>
 
 </div>
 
-</body>
-</html>
+<div class="panel">
+
+    <h2>Quick Actions</h2>
+
+    <br>
+
+    <div class="actions">
+
+        <a href="product_form.php" class="btn">
+            Add Product
+        </a>
+
+        <a href="stock.php" class="btn secondary">
+            Manage Stock
+        </a>
+
+        <a href="categories.php" class="btn secondary">
+            Categories
+        </a>
+
+        <a href="reports.php" class="btn secondary">
+            Reports
+        </a>
+
+    </div>
+
+</div>
+
+<?php require "footer.php"; ?>
