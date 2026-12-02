@@ -1,5 +1,5 @@
 <?php
-require_once "config/database.php";
+require_once "database.php";
 
 if ($_SERVER["REQUEST_METHOD"] !== "POST") {
     header("Location: products.php");

@@ -1,5 +1,5 @@
 <?php
-require_once "config/database.php";
+require_once "database.php";
 
 $categories = $conn->query(
     "SELECT * FROM categories ORDER BY category_name"
