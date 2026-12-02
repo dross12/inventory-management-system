@@ -1,5 +1,5 @@
 <?php
-require_once "config/database.php";
+require_once "database.php";
 
 // Total products
 $totalProducts = $conn->query(
