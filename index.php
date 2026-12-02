@@ -42,7 +42,7 @@ $movements = $conn->query(
 
     <title>Inventory Management Dashboard</title>
 
-    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
