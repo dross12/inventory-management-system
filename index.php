@@ -36,7 +36,7 @@ $recent = $conn->query(
      LIMIT 7"
 )->fetchAll();
 
-require "header.php";
+require "includes/header.php";
 ?>
 
 <div class="grid stats">
