@@ -1,6 +1,6 @@
 <?php
 
-require_once "includes/bootstrap.php";
+require_once "bootstrap.php";
 
 $count = (int)$conn->query(
     "SELECT COUNT(*) FROM users"
