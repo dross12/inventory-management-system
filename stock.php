@@ -105,7 +105,7 @@ $products = $conn->query(
      FROM products ORDER BY product_name"
 )->fetchAll();
 
-require "header.php";
+require "includes/header.php";
 ?>
 
 <div class="grid two-col">
@@ -205,4 +205,4 @@ require "header.php";
 
 </div>
 
-<?php require "footer.php"; ?>
+<?php require "includes/footer.php"; ?>

@@ -151,4 +151,4 @@ require "includes/header.php";
 
 </div>
 
-<?php require "footer.php"; ?>
+<?php require "includes/footer.php"; ?>

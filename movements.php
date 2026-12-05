@@ -14,7 +14,7 @@ $movements = $conn->query(
      ORDER BY sm.movement_date DESC"
 )->fetchAll();
 
-require "header.php";
+require "includes/header.php";
 ?>
 
 <section class="panel">
@@ -74,4 +74,4 @@ require "header.php";
 
 </section>
 
-<?php require "footer.php"; ?>
+<?php require "includes/footer.php"; ?>

@@ -67,7 +67,7 @@ $categories = $conn->query(
      ORDER BY c.category_name"
 )->fetchAll();
 
-require "header.php";
+require "includes/header.php";
 ?>
 
 <div class="grid two-col">

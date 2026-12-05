@@ -33,7 +33,7 @@ $categories = $conn->query(
      GROUP BY c.id, c.category_name"
 )->fetchAll();
 
-require "header.php";
+require "includes/header.php";
 ?>
 
 <section class="panel">
@@ -147,4 +147,4 @@ require "header.php";
 
 </section>
 
-<?php require "footer.php"; ?>
+<?php require "includes/footer.php"; ?>
