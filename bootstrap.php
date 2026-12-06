@@ -2,7 +2,7 @@
 
 session_start();
 
-require_once __DIR__ . '/database.php';
+require_once '/database.php';
 
 
 
