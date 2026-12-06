@@ -36,7 +36,7 @@ function verify_csrf() {
 
 function require_login() {
     if (empty($_SESSION['user_id'])) {
-        redirect("setup.php");
+        redirect("login.php");
     }
 }
 
