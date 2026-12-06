@@ -7,10 +7,9 @@ require_login();
 $pageTitle = "Stock History";
 
 $movements = $conn->query(
-    "SELECT sm.*, p.product_name, p.sku, u.name AS user_name
+    "SELECT sm.*, p.product_name, p.sku, 
      FROM stock_movements sm
      JOIN products p ON p.id = sm.product_id
-     LEFT JOIN users u ON u.id = sm.user_id
      ORDER BY sm.movement_date DESC"
 )->fetchAll();
 
