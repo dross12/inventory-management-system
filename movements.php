@@ -1,3 +1,4 @@
+
 <?php
 
 require_once "bootstrap.php";
@@ -7,7 +8,7 @@ require_login();
 $pageTitle = "Stock History";
 
 $movements = $conn->query(
-    "SELECT sm.*, p.product_name, p.sku, 
+    "SELECT sm.*, p.product_name, p.sku
      FROM stock_movements sm
      JOIN products p ON p.id = sm.product_id
      ORDER BY sm.movement_date DESC"
@@ -47,23 +48,32 @@ require "includes/header.php";
 
                         <td><?= e($m["movement_date"]) ?></td>
 
-                        <td><?= e($m["product_name"]) ?></td>
+                        <td>
+                            <?= e($m["product_name"]) ?>
+                            (<?= e($m["sku"]) ?>)
+                        </td>
 
                         <td><?= e($m["movement_type"]) ?></td>
 
-                        <td><?= $m["quantity"] ?></td>
+                        <td><?= e($m["quantity"]) ?></td>
 
-                        <td><?= $m["previous_quantity"] ?></td>
+                        <td><?= e($m["previous_quantity"]) ?></td>
 
-                        <td><?= $m["new_quantity"] ?></td>
+                        <td><?= e($m["new_quantity"]) ?></td>
 
-                        <td><?= e($m["user_name"] ?? "Unknown") ?></td>
+                        <td>Not recorded</td>
 
-                        <td><?= e($m["notes"]) ?></td>
+                        <td><?= e($m["notes"] ?? "") ?></td>
 
                     </tr>
 
                 <?php endforeach; ?>
+
+                <?php if (empty($movements)): ?>
+                    <tr>
+                        <td colspan="8">No stock movements found.</td>
+                    </tr>
+                <?php endif; ?>
 
             </tbody>
 
