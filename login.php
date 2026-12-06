@@ -74,10 +74,6 @@ require "includes/auth_header.php";
 
     </form>
 
-    <div class="auth-foot">
-        First time using the system?
-        Visit <a href="setup.php">setup</a>.
-    </div>
 
 </div>
 
