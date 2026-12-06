@@ -7,7 +7,7 @@
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
 
-    <title><?= e($pageTitle ?? 'Sign in') ?> | StockWise</title>
+    <title><?= e($pageTitle ?? 'Sign in') ?> | stock flow</title>
 
     <link rel="stylesheet" href="style.css">
 </head>

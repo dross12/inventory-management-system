@@ -66,11 +66,6 @@ require "includes/header.php";
             <strong><?= money($summary["inventory_value"]) ?></strong>
         </div>
 
-        <div>
-            <span class="muted">Retail Value</span>
-            <strong><?= money($summary["retail_value"]) ?></strong>
-        </div>
-
     </div>
 
 </section>
